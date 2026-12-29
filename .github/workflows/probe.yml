@@ -1,11 +1,6 @@
 name: probe
 on: workflow_dispatch
 jobs:
-  u:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo hello
-  m:
-    runs-on: macos-14
-    steps:
-      - run: sw_vers; xcodebuild -version
+  a: {runs-on: macos-latest, steps: [{run: "xcodebuild -version"}]}
+  b: {runs-on: macos-15, steps: [{run: "xcodebuild -version"}]}
+  c: {runs-on: macos-13, steps: [{run: "xcodebuild -version"}]}
